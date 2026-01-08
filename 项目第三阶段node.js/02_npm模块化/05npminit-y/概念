@@ -1,0 +1,23 @@
+node 是执行文件的命令
+node 文件名.js
+
+npm 是软件包管理工具
+npm init -y 生成package.json文件
+npm install 包名 --save 下载包
+npm install 包名 --save-dev 下载包
+npm uninstall 包名 --save  卸载包
+npm uninstall 包名 --save-dev 卸载包
+npm install 下载package.json文件中的所有包
+
+npm 加包名@版本号 下载指定版本号的包
+
+
+
+1.npm 软件包管理器作用?
+下载软件包以及管理版本
+2.初始化项目清单文件 package.json 命令?
+npm init -y
+3.下载软件包的命令?
+npmi软件包名字
+4.下载的包会存放在哪里?
+当前项目下的 node modules 中，并记录在 package.json中

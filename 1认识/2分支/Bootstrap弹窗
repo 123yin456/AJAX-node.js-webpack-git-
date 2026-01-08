@@ -1,0 +1,12 @@
+Bootstrap 弹框
+功能:不离开当前页面，显示单独内容，供用户操作
+步骤:
+1.引入bootstrap.css和 bootstrap.js
+2.准备弹框标签，确认结构
+3.通过自定义属性，控制弹框的显示和隐藏
+
+
+<button data-bs-togg1e="moda]" data-bs-target="css选择器">
+显示弹框
+</button>
+<button data-bs-dismiss="modal">C1ose</button>

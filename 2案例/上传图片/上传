@@ -1,0 +1,7 @@
+// 1. 获取图片文件对象
+// 2. 使用 FormData 携带图片文件
+
+// const fd=new FormData()
+// fd.append((img)参数名，值（获取图片文件对象）)
+
+//3.提交表单数据到服务器，使用图片url网址

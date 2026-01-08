@@ -1,0 +1,4 @@
+XMLHttpRequest-数据提交
+需求:通过 XHR 提交用户名和密码，完成注册功能
+核心:
+请求头设置 Content-Type:application/json请求体携带 JSON 字符串

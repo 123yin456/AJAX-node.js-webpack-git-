@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>个人中心</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial;display:flex;height:100vh;background:#f5f5f5}
+    /* 左侧导航 */
+    .sidebar{width:200px;background:#fff;border-right:1px solid #e6e6e6;padding-top:20px}
+    .sidebar li{list-style:none;padding:12px 24px;cursor:pointer;transition:.2s}
+    .sidebar li:hover{background:#f0f0f0}
+    .sidebar li.active{color:#007bff;background:#eef5ff}
+    /* 右侧内容 */
+    .main{flex:1;padding:30px;background:#fff;margin:20px;border-radius:8px;box-shadow:0 0 8px rgba(0,0,0,.05)}
+    h2{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+    .avatar-wrap{display:flex;align-items:center;gap:15px}
+    .avatar{width:70px;height:70px;border-radius:50%;object-fit:cover;border:1px solid #ddd}
+    label{font-weight:bold;margin-top:15px;display:block}
+    input[type=text],input[type=email],textarea{width:100%;padding:8px;margin-top:5px;border:1px solid #ccc;border-radius:4px}
+    .gender-group{display:flex;gap:15px;margin-top:5px}
+    button{padding:8px 14px;border:none;border-radius:4px;background:#007bff;color:#fff;cursor:pointer}
+    button:hover{background:#0056b3}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <!-- 左侧导航 -->
+  <ul class="sidebar">
+    <li class="active" data-page="basic">基本设置</li>
+    <li data-page="security">安全设置</li>
+    <li data-page="bind">账号绑定</li>
+    <li data-page="notice">新消息通知</li>
+  </ul>
+
+  <!-- 右侧内容区 -->
+  <div class="main">
+    <!-- 基本设置 -->
+    <div id="basic" class="page">
+      <h2>
+        基本设置
+        <button id="changeAvatarBtn">更换头像</button>
+      </h2>
+      <div class="avatar-wrap">
+        <img src="https://via.placeholder.com/70" id="avatar" class="avatar" />
+      </div>
+      <input type="file" id="avatarInput" accept="image/*" style="display:none" />
+
+      <label>邮箱</label>
+      <input type="email" id="email" value="itheima@itcast.cn" />
+
+      <label>昵称</label>
+      <input type="text" id="nickname" value="itheima" />
+
+      <label>性别</label>
+      <div class="gender-group">
+        <label><input type="radio" name="gender" value="男" /> 男</label>
+        <label><input type="radio" name="gender" value="女" /> 女</label>
+      </div>
+
+      <label>个人简介</label>
+      <textarea id="bio" rows="4">我是播仔</textarea>
+
+      <button onclick="saveBasic()">保存</button>
+    </div>
+
+    <!-- 其余占位页面 -->
+    <div id="security" class="page hidden">安全设置内容</div>
+    <div id="bind" class="page hidden">账号绑定内容</div>
+    <div id="notice" class="page hidden">新消息通知内容</div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>

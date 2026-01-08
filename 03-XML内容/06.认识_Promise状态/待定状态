@@ -1,0 +1,13 @@
+Promise-三种状态
+作用:了解Promise对象如何关联的处理函数，以及代码执行顺序
+
+
+
+
+1.Promise 对象有哪3种状态?
+待定 pending
+已兑现 fulfilled
+已拒绝 rejected
+2.Promise 状态有什么用?
+状态改变后，调用关联的处理函数
+

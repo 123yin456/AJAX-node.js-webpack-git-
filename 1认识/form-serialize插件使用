@@ -1,0 +1,20 @@
+// form-serialize插件使用
+
+// 1. 下载插件
+
+//    ```
+//    npm install form-serialize
+//    ```
+
+// 2. 引入插件
+
+//    ```
+//    import serialize from 'form-serialize'
+//    ```
+
+// 3. 使用插件
+
+//    ```
+//    const form = document.querySelector('form')
+//    form.addEventListener('submit', function (e) {
+//      e.preventDefault() // 阻止默认提交行为     

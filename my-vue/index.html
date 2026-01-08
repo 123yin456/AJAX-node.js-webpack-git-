@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.
+0">
+<title>网站-更换背景</title>
+<!--初始化样式-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reset.css@2.0.2/reset.min.css">
+<!--核心样式 -->
+<link rel="stylesheet" href="./css/index.css">
+</head>
+
+<body>
+<div class="container">
+    <div class="bg">
+        <img src="./images/bg1.jpg" alt="">
+    </div>
+    <div class="content">
+        <div class="title">
+            <h1>更换背景</h1>
+        </div>
+        <div class="form">
+            <form action="">
+                <div class="form-item">
+                    <label for="url">图片地址：</label>
+                    <input type="text" id="url" placeholder="请输入图片地址">
+                </div>
+                <div class="form-item">
+                    <label for="alt">图片描述：</label>
+                    <input type="text" id="alt" placeholder="请输入图片描述">
+                </div>
+                <div class="form-item">
+                    <button type="button" id="submit">提交</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js">
+</script>
+<!--核心代码 -->
+<script src="./js/index.js">
+    </script>
+    </body>
+</html>

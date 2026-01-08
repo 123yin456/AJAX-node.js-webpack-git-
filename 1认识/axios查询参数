@@ -1,0 +1,24 @@
+URL 查询参数
+定义:浏览器提供给服务器的额外信息，让服务器返回浏览器想要的数据
+
+axios-查询参数
+语法:使用 axios 提供的 params 选项
+注意:axios 在运行时把参数名和值，会拼接到url?参数名=值
+城市列表:http://hmajax.itheima.net/api/city?pname=河北省
+
+axios({
+url:'http://hmajax.itheima.net/api/city',
+params:{
+pname:'河北省'
+}
+}).then(result =>{
+// 对服务器返回的数据做后续处理
+})
+
+
+
+
+1.URL 查询参数有什么作用?
+浏览器提供给服务器额外信息，获取对应的数据
+2.axios 要如何携带查询参数?
+>使用 params 选项，携带参数名和值

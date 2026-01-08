@@ -1,0 +1,7 @@
+封装 简易axios 获取省份列表
+需求:基于 Promise+XHR 封装 myAxios 函数，获取省份列表展示
+步骤:
+1 定义 myAxios 函数，接收配置对象，返回 Promise 对象1.
+2 发起 XHR 请求，默认请求方法为 GET2.
+3 调用成功/失败的处理程序
+4 使用 myAxios 函数，获取省份列表展示

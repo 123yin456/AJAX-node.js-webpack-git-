@@ -1,0 +1,17 @@
+async函数和await
+定义:
+async 函数是使用 async 关键字声明的函数。async 函数是 AsyncFunction 构造函数的实例，
+并且其中允许使用 await 关键字。 async 和 await 关键字让我们可以用一种更简洁的方式写出基于 promise 的异步行为，
+而无需刻意地链式调用 promise。
+
+
+示例:
+//获取默认省市区
+async function getDefaultArea(){
+const pobj = await axios({ url:'http://hmajax.itheima.net/api/province’})const pname = pobj.data.1ist[0]
+const cobj= await axios({ url:'http://hmajax.itheima.net/api/city', params:{ pname }})
+const cname = cobj.data.list[0]const aobj = await axios({ ur1:"http://hmajax.itheima.net/api/area',params:{ pname, cname } })const aname =aobj.data.list[0]
+//赋子到贞面上
+document.queryselector('.province').innerHTML = pnamedocument.queryselector('.city').innerHTML = cname
+document.queryselector('.area').innerHTML = aname
+getDefaultArea()

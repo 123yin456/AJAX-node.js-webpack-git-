@@ -1,0 +1,47 @@
+HTTP 协议-响应报文
+HTTP 协议:规定了浏览器发送及服务器返回内容的格式
+响应报文:服务器按照 HTTP 协议要求的格式，返回给览器的内容
+
+1 响应行(状态行):协议、HTTP 响应状态码、状态信息
+2.响应头:以键值对的格式携带的附加信息，比如:Content-Type
+3 空行:分隔响应头，空行之后的是服务器返回的资源
+4 响应体:返回的资源
+
+这是一个 HTTP 响应行
+1 HTTP/1.1 400 Bad Request
+
+2 Server:nginx
+3 Date:Wed,09 Nov 2022 13:26:06 GMT
+4 Content-Type:application/json; charset-utf-85 Content-Length:54
+6 Connection:keep-alive
+7 Vary: origin
+8 Access-Control-Allow-0rigin:http://127.0.0.1:55009 Access-Control-Allow-Credentials: true10 x-frame-options: SAMEORIGIN
+11x-xss-protection:1;mode-block12x-content-type-options: nosniff
+13x-download-options: noopen
+（1到14行是响应头）
+14 x-readtime: 16
+
+（这是空行15行）
+15
+16{"code”:10005,"message":"账号被占用","data":nul1}
+（16行是响应体，返回的资源）
+
+
+HTTP 响应状态码
+HTTP 响应状态码:用来表明请求是否成功完成
+比如: 404(服务器)
+
+状态码       说明
+1xx         信息(100或101)
+2xx         成功（200）
+3xX         重定向消息
+4xx         客户端错误(400或401)
+5xx         服务端错误
+
+
+
+1.响应报文的组成:
+响应行(状态行):协议、HTTP 响应状态码、状态信息
+响应头:以键值对的格式携带的附加信息，比如Content-Type
+空行:分隔响应头，空行之后的是返回给浏览器的资源
+响应体:返回的资源

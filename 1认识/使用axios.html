@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>省份列表</title>
+</head>
+<body>
+  <p class="my-p">加载中...</p>
+
+  <!-- 引入 axios -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+  <!-- 核心脚本 -->
+  <script>
+    axios({
+      url: 'http://hmajax.itheima.net/api/province'
+    }).then(result => {
+      const provinces = result.data.list; // 正确字段
+      if (Array.isArray(provinces)) {
+        document.querySelector('.my-p').innerHTML = provinces.join('<br>');
+      } else {
+        console.error('省份数据不是数组', provinces);
+      }
+    }).catch(err => {
+      console.error('请求失败', err);
+      document.querySelector('.my-p').innerText = '加载失败';
+    });
+  </script>
+</body>
+</html>

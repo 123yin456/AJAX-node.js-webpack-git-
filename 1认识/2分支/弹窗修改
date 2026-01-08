@@ -1,0 +1,12 @@
+Bootstrap 弹框
+1.通过属性控制，弹框显示或隐藏
+2.通过 JS 控制，弹框显示或隐藏
+
+
+//创建弹框对象
+const modalDom= document.queryselector('css选择器')
+const modal = new bootstrap.Modal(modelDom)
+//显示弹框
+moda1.show()
+//隐藏弹框
+moda1 .hide()

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>事件循环经典_经典面试题</title>
+</head>
+
+<body>
+  <script>
+    // 目标：回答代码执行顺序
+    console.log(1)//正常输出排1
+
+    setTimeout(() => {//宏任务交给浏览器执行
+      console.log(2)
+      const p = new Promise(resolve => resolve(3))//(2,3是整体宏任务，里有微任务是2先输出2再输出3)
+      p.then(result => console.log(result))
+    }, 0)//发现是零秒后推到宏任务队列，等待不执行
+
+    const p = new Promise(resolve => {//发现是同步函数放在调用栈执行
+      setTimeout(() => {//同步函数立刻执行，发现setTimeout，交给浏览器执行
+        console.log(4)//浏览器发现是零秒后推到宏任务队列，等待不执行
+      }, 0)
+      resolve(5)//值是成功的就直接出站了
+    })
+    p.then(result => console.log(result))//异步调用成功时才会推入微任务队列，等待执行(里面是同步函数)
+    const p2 = new Promise(resolve => resolve(6))
+    p2.then(result => console.log(result))//异步调用成功时才会推入微任务队列，等待执行（）里面是同步函数
+    console.log(7)//正常输出排7
+    // 1 7 5 6 2 3 4
+
+    //解释：先把代码跑一遍直接输出的是1 7，然后发现有两个promise.then，推入微任务队列，
+    // 等待调用栈清空后执行，5和6谁先谁后不确定，但是因为是同步函数所以直接输出5 6，
+    // 然后发现有两个setTimeout，推入宏任务队列，等待微任务队列清空后执行，2先输出，
+    // 然后发现promise.then，推入微任务队列，等待调用栈清空后执行3，最后4输出
+  </script>
+
+</body>
+
+</html>

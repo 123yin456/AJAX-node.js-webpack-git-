@@ -1,0 +1,18 @@
+1.AJAX 原理是什么?
+>XMLHttpRequest对象
+2.为什么学习 XHR?
+有更多与服务器数据通信方式
+了解 axios 内部原理
+3.XHR 使用步骤?
+创建 XHR 对象
+调用 open 方法，设置 url 和 请求方法
+监听 loadend 事件，接收结果
+调用 send 方法，发起请求
+
+let xhr = new XMLHttpRequest()
+xhr.open('请求方法'，'请求ur]网址')
+xhr.addEventListener('loadend',()=>{
+// 响应结果
+console.1og(xhr.response)
+})
+xhr.send()

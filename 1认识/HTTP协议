@@ -1,0 +1,40 @@
+HTTP协议-请求报文
+HTTP协议:规定了浏览器发送及服务器返回内容的格式
+请求报文:浏览器按照 HTTP 协议要求的格式，发送给服务器的内容
+
+请求报文格式
+组成:请求行、请求方法 、请求URL、协议
+
+
+(方法              地址                         协议)
+1 PosT http://hmajax.itheima.net/api/register HTTP/1.1 
+
+（2到11是请求头）
+
+2 Host: hmajax.itheima.net2
+3 Connection:keep-alive
+4 Content-Length:46A
+5 Accept:application/json,text/plain，*/*6
+6 user-Agent: Mozilla/s.0 (windows NT 10.0: Win64; x64) ApplewebKit/537.36 (KHTML, like Gecko) chrome/1e7.0.0.@
+Safari/537.36
+（第七行是本次浏览器携带的内容类型）
+7 Content-Type:application/json
+8 origin: http://127.0.0.1:5500
+9 Referer:http://127.0.0.1:5500/
+10 Accept-Encoding:gzip,deflate
+11 Accept-Language:zh-CN,zh;q-0.9
+（12行是空行分割请求头和请求体）
+12
+（13行是请求体）
+13{"username":"itheima007","password":"7654321"}
+
+
+
+1.浏览器发送给服务器的内容叫做请求报文
+2.请求报文由请求行、请求头、请求体组成
+3通过Chrome的网络面板查看请求报文
+
+<!-- 打开开发者工具，找到网络，找到fetch，
+点击fetch，查看register，
+点击标头，请求表头，改为原始，
+就可以看到请求头信息了 -->

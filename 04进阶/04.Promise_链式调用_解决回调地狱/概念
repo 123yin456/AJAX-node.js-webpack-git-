@@ -1,0 +1,3 @@
+Promise 链式应用
+目标:使用 Promise 链式调用，解决回调函数地狱问题
+做法:每个 Promise 对象中管理一个异步任务，用 then 返回 Promise 对象，串联起来

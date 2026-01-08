@@ -1,0 +1,8 @@
+地区查询
+首先:确定 URL网址和参数说明
+查询某个省内某个城市的所有地区:http://hmajax,itheima.net/api/area
+参数名:
+pname:省份名字或直辖市名字，比如北京、福建省、辽宁省...
+cname:城市名字，比如北京市、厦门市、大连市..
+
+完整:http://hmajax.itheima.net/api/area?pname=北京&cname=北京市

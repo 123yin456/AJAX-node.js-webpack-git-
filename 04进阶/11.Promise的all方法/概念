@@ -1,0 +1,18 @@
+Promise.all静态方法
+概念:合并多个 Promise 对象，等待所有同时成功完成(或某一个失败)，做后续逻辑
+
+
+new Promise()                       所有 Promise成功        .then(回调函数)
+new Promise()    新的Promise对象
+new Promise()                       任意一个Promise失败      .catch(回调函数)
+
+
+
+
+Promise.all 静态方法
+语法:
+const p=Promise.a1l([Promise对象，Promise对象，...])p.then(result =>{
+//resu1t结果:[Promise对象成功结果，Promise对象成功结果，..}).catch(error =>{
+/第一个失败的Promise对象，抛出的异常
+})
+

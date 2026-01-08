@@ -1,0 +1,178 @@
+第一步创建一个新的git库
+
+git -v                                 						（这是查git版本号有=安装成功）
+
+
+git config --global user.name " 这里面填你的名字  "             （改名）
+git config --global uder.email " 这里填邮箱   "			（改邮箱）
+git config --list									（这是查询你名字和邮箱在最下面）
+
+
+clear											清空终端
+
+
+
+git init                                                                              （把本地文件夹转换成git仓库）
+
+
+ 常用命令
+命令								作用						注意	
+git -v								查看 git 版本				
+git init							初始化 git 仓库
+git add 文件标识					暂存某个文件				文件标识以终端为起始的相对路径
+git add							暂存所有文件
+git commit -m'说明注释'				提交产生版本记录			每次提交，把暂存区内容快照一份
+git status							查看文件状态-详细信息		
+git status -s						查看文件状态-简略信息		第一列是暂存区状态，第二列是工作区状态
+git ls-files							查看暂存区文件列表			
+git restore 文件标识					从暂存区恢复到工作区			如果文件标识为.则恢复所有文件
+git rm--cached 文件标识				从暂存区恢复到工作区			不让 qit 跟踪文件变化
+git log							查看提交记录-详细信息		
+git log --oneline					查看提交记录-简略信息		版本号 分支指针 提交时说明注释
+git reflog --oneline					查看完整历史-简略消息		包括提交，切换，回退等所有记录
+git reset 版本号						切换版本代码到暂存区和工作区       --soft 模式保留暂存区和工作区原本内容--hard 模式不保留暂存区和工作区原本内容--mixed模式不保留暂存区，工作区保留(默认)先覆盖到暂存区，再用暂存区对比覆盖工作区
+git branch 分支名					创建分支
+git branch							查看本地分支
+git branch -d 分支名					删除分支					请确保记录已经合并到别的分支下，再删除分支
+git checkout 分支名					切换分支
+git che皚髃其垝瓮齔答瞚弃out -b 分支名	创建并立刻切换分支
+git merge 分支名					把分支提交历史记录合并到当前所在分支
+
+
+
+
+
+如何上传云端gitee仓库步骤
+上传gitee仓库账号密码在微信
+1先创建一个空仓库拿到HTTPS里的网址https://gitee.com/yin-ruiheng/git_study.git
+
+2进入代码区上传							git remote add origin https://gitee.com/yin-ruiheng/git_study.git
+（移除写错了，移除是						git remote remove origin）
+3查看代码 								git remote -v
+4如何把本地git代码上传到云端				git push -u origin master:master
+(注释     push -u是建立通道    origin是名字    master是云端仓库名字   回车后有弹窗第一次使用)
+5做完这些就上传到gitee网站上了可以看到了，别人也可以下载使用
+
+
+6如何换账号重新登陆=有那个弹窗
+1控制面板，凭据管理器 ，windows凭据  ，普通凭据里面有git凭据  ，删除掉就可以了，在登陆就需要重新输入
+
+
+git远程仓库-克隆
+克隆:拷贝一个 Git 仓库到本地，进行使用
+命令:git clone 远程仓库地址，例如:git clone https://gitee.com/lidongxu/work.git
+效果:在运行命令所在文件夹，生成 work项目文件夹(包含版本库，并映射到暂存区和工作区
+注意1:Git 本地仓库已经建立好和远程仓库的链接
+注意2:仓库公开随意克隆，推送需要身为仓库团队成员
+
+
+
+Git 常用命令							
+命令										作用						注意
+git remote add 远程仓库别名 远程仓库地址			添加远程仓库地址			别名唯一，地址是.git 结尾的网址
+git remote -v								查看远程仓库地址
+git remote remove 远程仓库别名				删除远程仓库地址
+git pull 远程仓库别名 分支名					拉取						完整写法:git pull远程仓库别名 远程分支名:本地分支名等价于:git fetch 和 git merge
+git push 远程仓库别名 分支名					推送						完整写法:qit push 远程仓库别名本地分支名:远程分支名-u:建立通道后以后可以简写 qit push
+git pull --rebase 远程仓库别名 分支名				拉取合并					合并没有关系的记录
+git clone 远程仓库地址						克隆						从0得到一个远程的Git仓库到本地使用
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+git add/xxx/xxx/xxxx.heml   .css   .js					（这是暂存指定文件夹）
+git add .                             						（这是把全局都放在  暂存区，暂存所有改动的文件）
+
+
+git commit -m				（重点）				（提交并保存，产生版本快照）提交的是暂存区的内容快照
+
+
+
+
+文件状态				概念						场景
+未跟踪（U）			从未被git管理过				新文件
+新添加（A）			第一次被git暂存				之前版本记录无此文件
+未修改（‘’）			三个区域统一				提交后保存（里面写备注‘1登录页面’）
+已修改（M）			工作区域内容变化			修改了内容产生
+
+git status -s			新增git status -s查看文件状态，并最终提交第一列是暂存区状态
+
+git ls-files											查看暂存区所有列表=谁在暂存区
+
+git rm --cached 								意思是从暂存区移除文件的命令
+
+git resttore								（就是你是在暂存区的情况下写错了回到修改前类似于=Ctrl键+z         暂存区恢复到工作区，只有暂存区的东西可以提交）
+
+
+git reflog --oneline			查看提交历史
+git log --oneline        git log（查看提交记录-详细信息）           这是查询历史所有的每次存到库里的记录（暂存库里的代码直接保存到最后的文件里上传到云端）
+
+
+
+1什么是 Git 回退版本?
+把版本库某个版本对应的内容快照，恢复到工作区/暂存区
+2强制覆盖暂存区和工作区的命令?
+git reset --hard 版本号
+
+回退命令
+git reset --soft 版本号（其他文件未跟踪）				意思是把这个版本的文件回退到工作区和暂存区
+git reset --hard 版本号							意思是暂存区只有html了其他都会被清楚掉工作区也会被清理掉所有css   js     工作区也只能看到html  （确认不要工作区的内容是不要的再使用）
+git reset --mixed 版本号（与git reset等价）			把html文件覆盖到暂存区在暂存区其他的文件就没有了，在工作区还会保留js   css   文件变为未跟踪状态
+注意，注意		
+1只有记录在版本库的提交记录才能恢复
+2回退后，继续修改->暂存->提交操作即可（产生新的提交记录过程）
+
+
+1创建分支命令:git branch '分支名'
+2切换分支命令:git checkout 分支名
+查询有几个分支用							git branch
+
+
+合并与删除
+1切回要合并的分支上；git checkout master
+2合并其他分支过来；  git merge login-bug
+3删除合并后的分支指针； git branch -d '要删除的分支名字'
+
+合并与提交 （c4>c5>c9>c10）=c6>c7>c8是content合并到主线不是变成c4>c5>c6>c7>c8>c9>c10,而是直接变成c11为最终结果
+合并于提交：发生于原分支产生了新的提交记录后，再合并回去时发生，自动使用多个快照记录合并后产生一次新的提交
+切回到要合入的分支上：git checkout master
+合并其他分支过来:git merge content
+删除合并后的分支：git branch -d content
+注意：提交记录顺序按照产生的先后顺序排列，而非合并的先后顺序
+
+
+
+
+
+
+
+
+
+
+流程1  先把本地文件夹保存为git仓库       									git init
+流程2  先把文件存在暂存区里											（git add .或者git add/xxx/xxx/xxx）
+流程3 看看在不在暂存区           											git ls files 
+流程4 搞错了的话就把他从暂存区移除来  									git rm --cached
+流程5 在暂存区的情况下代码删除了怎么找回来（一键回退git reset --hard 版本号）		git resttor     
+流程6 提交后保存设置备注												git commit -m '1登录页面'
+
+流程7 提交后有bug不在主线修改创建一个或者多个分支用（创建分支）git branch 分支名，然后切换到你创建的分支，开始写代码，记得经常保存git add.
+
+
+git add .保存到暂存区
+下一步   git commit -m '名字'
+查看提交的日志有没有git log --oneline

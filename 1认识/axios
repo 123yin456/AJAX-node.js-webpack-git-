@@ -1,0 +1,27 @@
+
+什么是 AJAX ['erd3æks] ?
+定义
+AJAX 是异步的 JavaScript和XML(Asynchronous JavaScript And XML)。简单点说，就是使用XMLHttpRequest 对象与服务器通信。它可以使用 JSON，XML，HTML 和 text 文本等格式发送和接收数据。
+AJAX最吸引人的就是它的“异步”特性，也就是说它可以在不重新刷新页面的情况下与服务器通信，交换数据，或更新页面。
+
+axios 使用
+语法:
+1.引入axios.js: https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js
+2.使用 axios 函数
+√ 传入配置对象
+再用.then 回调函数接收结果，并做后续处理
+
+axios({
+url:目标资源地址”
+}).then(result)=> {
+    //对服务器返回的结果做处理
+})
+
+1.AJAX 有什么用?
+浏览器和服务器之间通信，动态数据交互
+2.AJAX 如何学:
+先掌握 axios 使用
+再了解 XMLHttpRequest 原理
+3.这-节 axios 体验步骤?
+引入 axios 库
+使用 axios 语法
